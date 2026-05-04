@@ -24,12 +24,20 @@ export default function Home() {
           <span className="text-violet-400 font-bold text-xl tracking-tight">
             GitPulse
           </span>
-          <Link
-            href="/generate"
-            className="text-sm text-white/70 hover:text-white transition-colors"
-          >
-            Try it free →
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/pricing"
+              className="text-sm text-white/70 hover:text-white transition-colors"
+            >
+              Pricing
+            </Link>
+            <Link
+              href="/generate"
+              className="text-sm text-white/70 hover:text-white transition-colors"
+            >
+              Try it free →
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -45,14 +53,41 @@ export default function Home() {
         </h1>
         <p className="text-xl text-white/60 max-w-2xl mx-auto mb-10">
           GitPulse connects to your GitHub and generates your daily standup from
-          your actual commits. Delivered to Telegram or email every morning.
+          your actual commits. Delivered to Telegram or email every morning at 8 AM.
         </p>
-        <Link
-          href="/generate"
-          className="inline-block bg-violet-600 hover:bg-violet-500 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
-        >
-          Try GitPulse Free
-        </Link>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            href="/generate"
+            className="inline-block bg-violet-600 hover:bg-violet-500 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
+          >
+            Try GitPulse Free
+          </Link>
+          <Link
+            href="/pricing"
+            className="inline-block border border-white/20 hover:border-violet-500 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
+          >
+            View Pricing
+          </Link>
+        </div>
+
+        {/* Social Proof */}
+        <div className="mt-12 flex items-center justify-center gap-2 text-white/40 text-sm">
+          <span className="flex -space-x-2">
+            {["bg-violet-500", "bg-pink-500", "bg-blue-500", "bg-green-500", "bg-orange-500"].map(
+              (c, i) => (
+                <span
+                  key={i}
+                  className={`w-8 h-8 rounded-full ${c} border-2 border-black flex items-center justify-center text-xs font-bold text-white`}
+                >
+                  {String.fromCharCode(65 + i)}
+                </span>
+              )
+            )}
+          </span>
+          <span className="ml-2">
+            <strong className="text-white/70">50+ developers</strong> already waiting
+          </span>
+        </div>
       </section>
 
       {/* How It Works */}
@@ -119,22 +154,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing */}
+      {/* Pricing Teaser */}
       <section className="border-t border-white/10 py-20">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-14">Pricing</h2>
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {/* Free */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {/* Developer */}
             <div className="bg-white/5 border border-white/10 rounded-xl p-8">
               <div className="text-white/50 text-sm font-medium uppercase tracking-wider mb-2">
-                Free
+                Developer
               </div>
-              <div className="text-4xl font-bold mb-1">$0</div>
-              <div className="text-white/40 text-sm mb-8">forever</div>
+              <div className="text-4xl font-bold mb-1">$12</div>
+              <div className="text-white/40 text-sm mb-8">per dev / month</div>
               <ul className="space-y-3 text-sm text-white/70">
                 {[
-                  "1 GitHub repo",
-                  "Email delivery",
+                  "Unlimited GitHub repos",
+                  "Telegram + Email delivery",
                   "Daily standup generation",
                   "Claude AI powered",
                 ].map((f) => (
@@ -144,29 +179,29 @@ export default function Home() {
                 ))}
               </ul>
               <Link
-                href="/generate"
+                href="/pricing"
                 className="mt-8 block text-center border border-white/20 hover:border-violet-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
               >
-                Get Started Free
+                Get Started
               </Link>
             </div>
 
-            {/* Pro */}
-            <div className="bg-violet-600/10 border border-violet-500/40 rounded-xl p-8 relative">
-              <div className="absolute top-4 right-4 bg-violet-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                POPULAR
+            {/* Team */}
+            <div className="bg-violet-600/10 border-2 border-violet-500/50 rounded-xl p-8 relative">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-violet-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                MOST POPULAR
               </div>
               <div className="text-violet-400 text-sm font-medium uppercase tracking-wider mb-2">
-                Pro
+                Team
               </div>
-              <div className="text-4xl font-bold mb-1">$12</div>
-              <div className="text-white/40 text-sm mb-8">per dev / month</div>
+              <div className="text-4xl font-bold mb-1">$49</div>
+              <div className="text-white/40 text-sm mb-8">per month</div>
               <ul className="space-y-3 text-sm text-white/70">
                 {[
-                  "5 GitHub repos",
-                  "Telegram + Email + Slack",
-                  "Daily standup generation",
-                  "Claude AI powered",
+                  "Everything in Developer",
+                  "Slack + Discord delivery",
+                  "Team standup aggregation",
+                  "Admin dashboard",
                   "Priority support",
                 ].map((f) => (
                   <li key={f} className="flex items-center gap-2">
@@ -175,12 +210,60 @@ export default function Home() {
                 ))}
               </ul>
               <Link
-                href="/generate"
+                href="/pricing"
                 className="mt-8 block text-center bg-violet-600 hover:bg-violet-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
               >
                 Start Free Trial
               </Link>
             </div>
+
+            {/* Enterprise */}
+            <div className="bg-white/5 border border-white/10 rounded-xl p-8">
+              <div className="text-white/50 text-sm font-medium uppercase tracking-wider mb-2">
+                Enterprise
+              </div>
+              <div className="text-4xl font-bold mb-1">Custom</div>
+              <div className="text-white/40 text-sm mb-8">contact us</div>
+              <ul className="space-y-3 text-sm text-white/70">
+                {[
+                  "Everything in Team",
+                  "SSO / SAML",
+                  "Custom integrations",
+                  "Dedicated support",
+                  "SLA guarantee",
+                ].map((f) => (
+                  <li key={f} className="flex items-center gap-2">
+                    <span className="text-violet-400">✓</span> {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="mailto:hello@gitpulse.dev?subject=Enterprise%20Inquiry"
+                className="mt-8 block text-center border border-white/20 hover:border-violet-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+              >
+                Contact Sales
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Waitlist CTA */}
+      <section className="border-t border-white/10 py-20 bg-white/[0.02]">
+        <div className="max-w-xl mx-auto px-6 text-center">
+          <h2 className="text-2xl font-bold mb-3">
+            Join 50+ developers on the waitlist
+          </h2>
+          <p className="text-white/60 mb-8">
+            Get early access + 50% off your first 3 months. No spam.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/pricing#waitlist"
+              className="inline-block bg-violet-600 hover:bg-violet-500 text-white font-semibold px-8 py-4 rounded-lg text-lg transition-colors"
+            >
+              Join the Waitlist
+            </Link>
           </div>
         </div>
       </section>
